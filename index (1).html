@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICEWIN</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding-bottom:78px;background:#080d20;color:#fff;font-family:Arial,sans-serif}
+    header{padding:18px;background:#172448;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+    .logo{color:#ff65b5;font-size:25px;font-weight:bold}
+    .balance{padding:10px 14px;background:#303858;border-radius:20px}
+    h2{text-align:center;color:#ff65b5}
+    .panel{background:#142b45;padding:18px;border-radius:15px;margin:16px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+    .card{padding:20px 10px;border-radius:18px;text-align:center;background:#202e58}
+    .card span{font-size:40px}
+    button{padding:12px 16px;border:0;border-radius:10px;background:#ff2997;color:#fff;font-weight:bold;cursor:pointer}
+    .card button{width:100%;margin-top:12px}
+    input{width:100%;padding:12px;border:0;border-radius:8px;margin:8px 0}
+    .gold{color:#ffd700}
+    .action{background:#ffd700;color:#10243d}
+    .bottom{position:fixed;bottom:0;left:0;right:0;background:#172448;display:flex;justify-content:space-around;padding:10px 0}
+    .bottom button{background:transparent;padding:10px 8px}
+    #lottery,#fish,#profile,#community{display:none;text-align:center;padding:10px}
+    #numbers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}
+    #numbers button{width:44px}
+    .muted{font-size:12px;color:#bdc8dc;line-height:1.5}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">❄ ICEWIN</div>
+  <div class="balance">⭐ <b id="score">0</b></div>
+</header>
+
+<main id="home">
+  <section class="panel" style="text-align:center">
+    <h2>🎁 ӨДӨР ТУТМЫН БЭЛЭГ</h2>
+    <p>Өдөр бүр үнэгүй оноогоо аваарай!</p>
+    <h1 class="gold" id="dailyPoints">0 ⭐</h1>
+    <button class="action" id="dailyBtn" onclick="claimDaily()">🎁 10 ОНОО АВАХ</button>
+  </section>
+
+  <h2>🎮 ICEWIN ТОГЛООМ</h2>
+  <div class="grid">
+    <div class="card"><span>🎟️</span><p>ҮНЭГҮЙ ДУГААР СОНГОХ</p><button onclick="lottery()">ОРОХ</button></div>
+    <div class="card"><span>🐟</span><p>ЗАГАС БАРИХ</p><button onclick="fishPage()">ТОГЛОХ</button></div>
+    <div class="card"><span>🎁</span><p>БЭЛЭГ</p><button onclick="gift()">АВАХ</button></div>
+    <div class="card"><span>👤</span><p>ПРОФАЙЛ</p><button onclick="profilePage()">НЭЭХ</button></div>
+  </div>
+  <section class="panel">
+    <h2>🏆 МИНИЙ ОНООНЫ САМБАР</h2>
+    <p>Миний нийт оноо: <b class="gold" id="myScore">0</b></p>
+    <p class="muted">Оноо нь зөвхөн тоглоомын оноо бөгөөд мөнгө биш, мөнгөөр солих боломжгүй.</p>
+  </section>
+  <section class="panel" style="text-align:center">
+    <h2>👥 НАЙЗАА УРИХ</h2>
+    <p>IceWin-ийн холбоосыг найздаа хуваалцаарай.</p>
+    <button class="action" onclick="shareInvite()">ХОЛБООС ХУВААЛЦАХ</button>
+    <p class="muted">Одоогоор урилгын тоо болон хэрэглэгчийн бүртгэл серверт хадгалагдахгүй.</p>
+  </section>
+</main>
+
+<section id="lottery">
+  <h2>🎟️ ҮНЭГҮЙ ДУГААР СОНГОХ</h2>
+  <p>1–20 дотроос нэг дугаар сонгоорой.</p>
+  <div id="numbers"></div>
+  <p id="lotteryResult">Аз туршаарай!</p>
+  <button onclick="home()">БУЦАХ</button>
+</section>
+
+<section id="fish">
+  <h2>🐟 ЗАГАС БАРИХ</h2>
+  <div style="font-size:90px">🐠</div>
+  <button onclick="catchFish()">🎣 БАРИХ</button>
+  <p id="fishResult"></p>
+  <button onclick="home()">БУЦАХ</button>
+</section>
+
+<section id="profile" class="panel">
+  <h2>👤 ICEWIN ПРОФАЙЛ</h2>
+  <label for="playerName">Таны нэр:</label>
+  <input id="playerName" placeholder="Нэрээ бичнэ үү">
+  <p>Таны урих код: <b class="gold">ICE2026</b></p>
+  <button class="action" onclick="saveProfile()">💾 ПРОФАЙЛ ХАДГАЛАХ</button>
+  <p id="profileMessage" class="muted"></p>
+  <button onclick="home()">БУЦАХ</button>
+</section>
+
+<section id="community" class="panel">
+  <h2>❄️ ICEWIN COMMUNITY</h2>
+  <p>Манай IceWin-д тавтай морил!</p>
+  <p class="muted">Нийт хэрэглэгчийн бодит тоог харуулахын тулд сервер болон мэдээллийн сан холбох шаардлагатай.</p>
+  <button onclick="home()">БУЦАХ</button>
+</section>
+
+<nav class="bottom">
+  <button onclick="home()">🏠 НҮҮР</button>
+  <button onclick="lottery()">🎟️ ДУГААР</button>
+  <button onclick="fishPage()">🐟 ЗАГАС</button>
+  <button onclick="profilePage()">👤 ПРОФАЙЛ</button>
+</nav>
+
+<script>
+  let score = Number(localStorage.getItem("icewinPoints") || 0);
+
+  function saveScore(){
+    localStorage.setItem("icewinPoints", String(score));
+    update();
+  }
+  function update(){
+    document.getElementById("score").textContent = score;
+    document.getElementById("myScore").textContent = score;
+    document.getElementById("dailyPoints").textContent = score + " ⭐";
+  }
+  function hidePages(){
+    ["home","lottery","fish","profile","community"].forEach(id=>{
+      document.getElementById(id).style.display = "none";
+    });
+  }
+  function home(){hidePages();document.getElementById("home").style.display="block";update();}
+  function lottery(){
+    hidePages();
+    document.getElementById("lottery").style.display="block";
+    const box=document.getElementById("numbers");
+    box.innerHTML="";
+    for(let i=1;i<=20;i++){
+      const b=document.createElement("button");
+      b.textContent=i;
+      b.onclick=()=>draw(i);
+      box.appendChild(b);
+    }
+  }
+  function draw(n){
+    const win=Math.floor(Math.random()*20)+1;
+    if(n===win){
+      score+=20;saveScore();
+      document.getElementById("lotteryResult").textContent="🎉 Таарлаа! +20 тоглоомын оноо";
+    }else{
+      document.getElementById("lotteryResult").textContent="Энэ удаа таарсангүй. Санамсаргүй дугаар: "+win;
+    }
+  }
+  function fishPage(){hidePages();document.getElementById("fish").style.display="block";}
+  function catchFish(){
+    const points=Math.floor(Math.random()*11)+5;
+    score+=points;saveScore();
+    document.getElementById("fishResult").textContent="🐟 +"+points+" тоглоомын оноо!";
+  }
+  function gift(){
+    score+=5;saveScore();
+    alert("🎁 5 тоглоомын оноо авлаа!");
+  }
+  function claimDaily(){
+    const today=new Date().toISOString().slice(0,10);
+    if(localStorage.getItem("icewinDaily")===today){
+      alert("Өнөөдрийн оноогоо аль хэдийн авсан байна.");
+      return;
+    }
+    score+=10;
+    localStorage.setItem("icewinDaily",today);
+    saveScore();
+    document.getElementById("dailyBtn").disabled=true;
+    alert("Баяр хүргэе! 10 тоглоомын оноо авлаа.");
+  }
+  function profilePage(){
+    hidePages();
+    document.getElementById("profile").style.display="block";
+    document.getElementById("playerName").value=localStorage.getItem("icewinName")||"";
+  }
+  function saveProfile(){
+    const name=document.getElementById("playerName").value.trim();
+    if(!name){alert("Нэрээ бичнэ үү.");return;}
+    localStorage.setItem("icewinName",name);
+    document.getElementById("profileMessage").textContent="Профайл энэ төхөөрөмж дээр хадгалагдлаа.";
+  }
+  function shareInvite(){
+    const text="IceWin-д нэгдээрэй! Урих код: ICE2026";
+    if(navigator.share){navigator.share({title:"IceWin",text:text}).catch(()=>{});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert("Урих текст хууллаа."));}
+    else{alert(text);}
+  }
+  if(localStorage.getItem("icewinDaily")===new Date().toISOString().slice(0,10)){
+    document.getElementById("dailyBtn").disabled=true;
+  }
+  update();
+  home();
+</script>
+</body>
+</html>
